@@ -2,12 +2,13 @@ import express, { json } from "express";
 import cors from "cors";
 import mysql from "mysql2";
 import dotenv from "dotenv";
+dotenv.config();
 
 const app = express();
 app.use(cors());
 app.use(json());
 
-dotenv.config();
+
 
 const db = mysql.createConnection({
   host: process.env.DB_HOST,
@@ -57,5 +58,10 @@ app.delete("/tasks/:id", (req, res) => {
     res.send("Deleted");
   });
 });
+
+app.get("/", (req, res) => {
+  res.send("OK");
+});
+
 
 app.listen(3000, "0.0.0.0", () => console.log("Server running on port 3000"));

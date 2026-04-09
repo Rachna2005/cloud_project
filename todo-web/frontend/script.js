@@ -1,4 +1,4 @@
-const API = "http://todo-lb-320604081.us-east-1.elb.amazonaws.com/tasks";
+const API = "/api/tasks";
 
 async function loadTasks() {
   const res = await fetch(API);
